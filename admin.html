@@ -6,52 +6,73 @@
 <title>Publisher — Unfiltered Weekly</title>
 <style>
   :root {
-    --ink: #14161a; --paper: #fdfcf9; --muted: #6b7280; --rule: #d8d5cc;
-    --accent: #8a1f1f; --card: #ffffff; --card2: #f2f0ea; --border: #e3e1d9;
-    --danger: #b3261e;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink:#eceae4; --paper:#121316; --muted:#9aa1ad; --rule:#33363d;
-      --accent:#e0685c; --card:#1a1c20; --card2:#22242a; --border:#2c2f36;
-      --danger:#e0685c; }
+    --red: #cc0000; --red-dark: #a30000;
+    --ink: #1a1a1a; --muted: #666; --line: #e2e2e2;
+    --card: #ffffff; --card2: #f7f7f7; --danger: #b3261e; --ok: #137333;
   }
   * { box-sizing: border-box; }
-  body { margin:0; background: var(--paper); color: var(--ink);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 56px; }
-  h1 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.7rem; margin: 6px 0 4px; }
-  h2 { font-size: .82rem; text-transform: uppercase; letter-spacing: .08em;
-    color: var(--muted); margin: 26px 0 10px; }
+  body { margin: 0; background: #fff; color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  .topbar { background: #000; color: #d9d9d9; font-size: .76rem; }
+  .topbar .bar-wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px;
+    display: flex; justify-content: space-between; align-items: center; height: 34px; }
+  .topbar .tag { font-style: italic; color: #bdbdbd; }
+  .masthead { max-width: 1180px; margin: 0 auto; padding: 18px 16px 12px;
+    border-bottom: 4px solid var(--red); }
+  .masthead .name { font-size: 2rem; font-weight: 800; letter-spacing: -.02em;
+    color: #000; text-decoration: none; }
+  .masthead .name span { color: var(--red); }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 22px 16px 56px; }
+  h1 { font-size: 1.6rem; font-weight: 800; margin: 6px 0 4px; }
+  h2 { font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--muted); margin: 28px 0 10px; }
   .sub { color: var(--muted); font-size: .92rem; margin: 0 0 8px; }
-  form { background: var(--card); border:1px solid var(--border); border-radius:12px;
-    padding:16px; margin-top:14px; display:grid; gap:10px; }
-  label { font-size:.82rem; color: var(--muted); display:grid; gap:4px; }
-  label.check { display:flex; align-items:center; gap:8px; font-size:.9rem; color: var(--ink); }
-  label.check input { width:auto; }
-  input, textarea, select { width:100%; padding:10px; border-radius:8px;
-    border:1px solid var(--border); background: var(--card2); color: var(--ink);
-    font: inherit; font-size:.95rem; }
+  form { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 16px; margin-top: 14px; display: grid; gap: 10px; }
+  label { font-size: .82rem; font-weight: 600; color: var(--muted); display: grid; gap: 4px; }
+  label.check { display: flex; align-items: center; gap: 8px; font-size: .9rem;
+    font-weight: 400; color: var(--ink); }
+  label.check input { width: auto; }
+  input, textarea, select { width: 100%; padding: 10px; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--card2); color: var(--ink);
+    font: inherit; font-size: .95rem; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--red);
+    outline-offset: 0; border-color: var(--red); background: #fff; }
   textarea { resize: vertical; min-height: 140px; }
-  button { font: inherit; cursor: pointer; border-radius: 8px; border:1px solid var(--border);
+  button { font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid var(--line);
     background: var(--card2); color: var(--ink); padding: 9px 14px; }
-  button.primary { background: var(--accent); border-color: var(--accent); color:#fff; font-weight:600; }
+  button.primary { background: var(--red); border-color: var(--red); color: #fff; font-weight: 700; }
+  button.primary:hover { background: var(--red-dark); }
   button.danger { color: var(--danger); }
-  button.small { padding: 5px 10px; font-size:.84rem; }
-  .item { background: var(--card); border:1px solid var(--border); border-radius:10px;
-    padding:12px; margin-bottom:8px; display:flex; justify-content:space-between;
-    gap:12px; align-items:flex-start; }
-  .item .t { font-weight:600; }
-  .item .meta { color: var(--muted); font-size:.8rem; margin-top:2px; }
-  .empty { color: var(--muted); font-size:.92rem; padding:6px 2px; }
-  .msg { font-size:.9rem; margin-top:10px; }
+  button.small { padding: 5px 10px; font-size: .84rem; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between;
+    gap: 12px; align-items: flex-start; }
+  .item .t { font-weight: 600; }
+  .item .meta { color: var(--muted); font-size: .8rem; margin-top: 2px; }
+  .empty { color: var(--muted); font-size: .92rem; padding: 6px 2px; }
+  .msg { font-size: .9rem; margin-top: 10px; min-height: 1em; }
   .msg.err { color: var(--danger); }
-  .msg.ok { color: green; }
-  a.back { font-size:.85rem; color: var(--muted); text-decoration:none; }
-  a.back:hover { text-decoration: underline; }
+  .msg.ok { color: var(--ok); }
+  a.back { font-size: .85rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+  a.back:hover { color: var(--red); text-decoration: underline; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
+
+<div class="topbar">
+  <div class="bar-wrap">
+    <span>Publisher</span>
+    <span class="tag">News, straight — no filter.</span>
+  </div>
+</div>
+
+<header class="masthead">
+  <a class="name" href="/">Unfiltered <span>Weekly</span></a>
+</header>
+
 <div class="wrap">
   <a class="back" href="/">← View the site</a>
   <h1>Publisher</h1>
@@ -89,6 +110,9 @@
       </label>
       <label>Source URL
         <input id="f-source-url" type="url" maxlength="1000" placeholder="https://… (link to the original reporting)">
+      </label>
+      <label>Image URL (optional)
+        <input id="f-image-url" type="url" maxlength="1000" placeholder="https://… (link to an image for this story)">
       </label>
       <label class="check">
         <input type="checkbox" id="f-featured"> Feature this as the Top Story
@@ -165,7 +189,7 @@ async function loadStories() {
       <div>
         <div class="t">${escapeHtml(s.headline)}${s.featured ? ' ⭐' : ''}</div>
         <div class="meta">${escapeHtml(s.category)} · ${new Date(s.createdAt).toLocaleString(undefined,
-          { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</div>
+          { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${s.imageUrl ? ' · has image' : ''}</div>
       </div>
       <button class="small danger" data-del="${escapeHtml(s.id)}">Delete</button>
     </div>`).join('');
@@ -192,6 +216,7 @@ $('publish-form').addEventListener('submit', async (e) => {
     category: $('f-category').value,
     sourceName: $('f-source-name').value.trim(),
     sourceUrl: $('f-source-url').value.trim(),
+    imageUrl: $('f-image-url').value.trim(),
     featured: $('f-featured').checked,
   };
   if (!body.headline || !body.body) return;
