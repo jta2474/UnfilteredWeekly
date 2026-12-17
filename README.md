@@ -12,6 +12,11 @@ store, and plain vanilla-JS pages (no build step, no frameworks).
 - `/admin.html` — the publisher page (password-protected): publish new
   stories and delete old ones.
 
+Stories accept an optional `imageUrl` field (set from the publisher form's
+"Image URL" field, or in the `POST /api/stories` body). When present, the
+front page and story page show that image as the story's visual; when
+absent, they show a designed placeholder panel instead.
+
 ## Running locally
 
 ```bash
