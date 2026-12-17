@@ -103,7 +103,7 @@ app.get('/api/admin/me', (req, res) => {
 });
 
 app.post('/api/stories', requireAdmin, (req, res) => {
-  const { headline, body, category, sourceName, sourceUrl, featured } = req.body || {};
+  const { headline, body, category, sourceName, sourceUrl, featured, imageUrl } = req.body || {};
   if (!headline || !body) {
     return res.status(400).json({ error: 'headline and body are required' });
   }
@@ -114,6 +114,7 @@ app.post('/api/stories', requireAdmin, (req, res) => {
     category: CATEGORIES.includes(category) ? category : 'Local',
     sourceName: String(sourceName || ''),
     sourceUrl: String(sourceUrl || ''),
+    imageUrl: String(imageUrl || ''),
     featured: !!featured,
     createdAt: new Date().toISOString(),
   };
