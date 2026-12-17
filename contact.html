@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Unfiltered Weekly</title>
+<meta name="description" content="Contact the publisher of Unfiltered Weekly: news tips, questions, and correction requests.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Ctext x='32' y='43' font-family='Arial, Helvetica, sans-serif' font-size='25' font-weight='800' text-anchor='middle' fill='%23ffffff'%3EU%3Ctspan fill='%23cc0000'%3EW%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unfiltered Weekly">
+<meta property="og:title" content="Contact — Unfiltered Weekly">
+<meta property="og:description" content="Contact the publisher of Unfiltered Weekly: news tips, questions, and correction requests.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Contact — Unfiltered Weekly">
+<meta name="twitter:description" content="Contact the publisher of Unfiltered Weekly: news tips, questions, and correction requests.">
+<style>
+  :root { --red: #cc0000; --red-dark: #a30000; --ink: #1a1a1a; --muted: #666;
+    --bg: #ffffff; --line: #e2e2e2; --panel: #f7f7f7;
+    --nav-bg: #111111; --nav-text: #f2f2f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+  .skip { position: absolute; left: -9999px; top: 0; background: #000; color: #fff;
+    padding: 10px 16px; z-index: 200; font-weight: 700; text-decoration: none; }
+  .skip:focus { left: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+  .topbar { background: #000; color: #d9d9d9; font-size: .76rem; }
+  .topbar .wrap { display: flex; justify-content: space-between; align-items: center; height: 34px; }
+  .topbar .tag { font-style: italic; color: #bdbdbd; }
+  .masthead { padding: 18px 0 12px; border-bottom: 4px solid var(--red); }
+  .masthead .name { font-size: 2.7rem; font-weight: 800; letter-spacing: -.02em;
+    line-height: 1; color: #000; text-decoration: none; }
+  .masthead .name span { color: var(--red); }
+  .masthead .sub { margin-top: 6px; font-size: .82rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .14em; font-weight: 600; }
+  nav.mainnav { position: sticky; top: 0; z-index: 50; background: var(--nav-bg);
+    box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+  nav.mainnav .wrap { display: flex; align-items: center; gap: 4px; min-height: 46px;
+    padding-top: 4px; padding-bottom: 4px; flex-wrap: wrap; }
+  nav.mainnav a { color: var(--nav-text); text-decoration: none; font-size: .92rem;
+    font-weight: 600; padding: 6px 12px; border-radius: 3px; white-space: nowrap; }
+  nav.mainnav a:hover { background: #262626; }
+  nav.mainnav a.login { color: #fff; background: var(--red); }
+  nav.mainnav a.login:hover { background: var(--red-dark); }
+  .navsearch { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  .navsearch input { border: 1px solid #444; background: #1d1d1d; color: #fff;
+    border-radius: 3px; padding: 6px 10px; font: inherit; font-size: .88rem; width: 170px; }
+  .navsearch input::placeholder { color: #9a9a9a; }
+  .navsearch button { border: 1px solid #444; background: #262626; color: #f2f2f2;
+    border-radius: 3px; padding: 6px 12px; font: inherit; font-size: .88rem;
+    font-weight: 600; cursor: pointer; }
+  @media (max-width: 640px) { .masthead .name { font-size: 2rem; } .navsearch input { width: 120px; } }
+  .page { max-width: 760px; margin: 0 auto; padding: 30px 16px 10px; }
+  .kicker { font-size: .78rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .12em; color: var(--red); }
+  h1 { font-size: 2.1rem; font-weight: 800; line-height: 1.15; margin: 8px 0 14px; color: #111; }
+  .page p, .page li { font-size: 1.05rem; line-height: 1.7; color: #262626; }
+  .page h2 { font-size: 1.3rem; font-weight: 800; margin: 30px 0 8px; color: #111; }
+  .page a { color: var(--red); font-weight: 600; }
+  .page ul { padding-left: 22px; }
+  .page li { margin-bottom: 6px; }
+  footer { background: #0d0d0d; color: #cfcfcf; margin-top: 54px; }
+  footer .wrap { padding-top: 30px; padding-bottom: 30px; }
+  footer .fname { font-size: 1.5rem; font-weight: 800; color: #fff; }
+  footer .fname span { color: var(--red); }
+  footer .ftag { font-style: italic; color: #9a9a9a; margin-top: 4px; font-size: .9rem; }
+  footer .flinks { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 22px;
+    font-size: .9rem; font-weight: 600; }
+  footer .flinks a { color: #e6e6e6; text-decoration: none; }
+  footer .flinks a:hover { color: #fff; text-decoration: underline; }
+  footer .fcopy { margin-top: 18px; padding-top: 14px; border-top: 1px solid #2b2b2b;
+    font-size: .8rem; color: #9a9a9a; display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px; }
+  form { display: grid; gap: 12px; margin-top: 18px; max-width: 560px; }
+  form label { font-size: .9rem; font-weight: 600; color: #444; display: grid; gap: 5px; }
+  form input, form textarea { width: 100%; padding: 10px; border-radius: 6px;
+    border: 1px solid #ccc; background: #f7f7f7; color: #1a1a1a; font: inherit; font-size: .98rem; }
+  form input:focus, form textarea:focus { outline: 2px solid #cc0000; border-color: #cc0000; background: #fff; }
+  form textarea { resize: vertical; min-height: 150px; }
+  form button.primary { background: #cc0000; border: 1px solid #cc0000; color: #fff;
+    font-weight: 700; border-radius: 6px; padding: 11px 16px; font: inherit; cursor: pointer; }
+  form button.primary:hover { background: #a30000; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .msg { font-size: .95rem; min-height: 1em; }
+  .msg.err { color: #b3261e; }
+  .msg.ok { color: #137333; }
+  @media print {
+    .topbar, nav.mainnav, footer, .skip { display: none !important; }
+    body { color: #000; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span id="today"></span>
+    <span class="tag">News, straight — no filter.</span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="name" href="/">Unfiltered <span>Weekly</span></a>
+    <div class="sub">Solo-run &amp; independent</div>
+  </div>
+</header>
+<nav class="mainnav" aria-label="Primary">
+  <div class="wrap">
+    <a href="/">Home</a>
+    <a href="/?cat=Local">Local</a>
+    <a href="/?cat=National">National</a>
+    <a href="/?cat=World">World</a>
+    <a href="/?cat=Community">Community</a>
+    <form class="navsearch" role="search" action="/" method="get">
+      <label class="sr-only" for="nav-q">Search stories</label>
+      <input id="nav-q" name="q" type="search" placeholder="Search stories…" aria-label="Search stories">
+      <button type="submit">Search</button>
+    </form>
+    <a class="login" href="/admin.html">Publisher login</a>
+  </div>
+</nav>
+
+<main class="page" id="content" tabindex="-1">
+  <div class="kicker">Contact</div>
+  <h1>Contact the publisher</h1>
+
+  <p>Send a news tip, a question, or a correction request. Messages are read
+    and reviewed by the publisher personally — please allow time for a reply.
+    For a correction, include the story's headline or link and explain what
+    is wrong; correction requests are checked against the original source.</p>
+
+  <form id="contact-form" novalidate>
+    <label>Your name
+      <input id="c-name" name="name" maxlength="120" required autocomplete="name" placeholder="Your name">
+    </label>
+    <label>Email (optional, if you want a reply)
+      <input id="c-email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="you@example.com">
+    </label>
+    <label>Message
+      <textarea id="c-message" name="message" maxlength="5000" required placeholder="Your message…"></textarea>
+    </label>
+    <!-- Honeypot: humans never see or fill this field. Bots do. -->
+    <div class="hp" aria-hidden="true">
+      <label>Website
+        <input id="c-website" name="website" tabindex="-1" autocomplete="off">
+      </label>
+    </div>
+    <button type="submit" class="primary">Send message</button>
+    <div class="msg" id="contact-msg" role="status"></div>
+  </form>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fname">Unfiltered <span>Weekly</span></div>
+    <div class="ftag">News, straight — no filter.</div>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/?cat=Local">Local</a>
+      <a href="/?cat=National">National</a>
+      <a href="/?cat=World">World</a>
+      <a href="/?cat=Community">Community</a>
+      <a href="/about.html">About</a>
+      <a href="/standards.html">Standards</a>
+      <a href="/corrections.html">Corrections</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/feed.xml">RSS Feed</a>
+      <a href="/admin.html">Publisher login</a>
+    </div>
+    <div class="fcopy">
+      <span>© <span id="year"></span> Unfiltered Weekly. All rights reserved.</span>
+      <span>Powered independently from Louisiana.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('today').textContent = new Date().toLocaleDateString(undefined,
+  { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+<script>
+document.getElementById('contact-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('contact-msg');
+  msg.textContent = '';
+  msg.className = 'msg';
+  const body = {
+    name: document.getElementById('c-name').value.trim(),
+    email: document.getElementById('c-email').value.trim(),
+    message: document.getElementById('c-message').value.trim(),
+    website: document.getElementById('c-website').value,
+  };
+  if (!body.name || !body.message) {
+    msg.textContent = 'Please add your name and a message.';
+    msg.className = 'msg err';
+    return;
+  }
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || ('Request failed: ' + res.status));
+    e.target.reset();
+    msg.textContent = 'Message sent. Thank you — it will be reviewed by the publisher.';
+    msg.className = 'msg ok';
+  } catch (err) {
+    msg.textContent = err.message;
+    msg.className = 'msg err';
+  }
+});
+</script>
+</body>
+</html>
