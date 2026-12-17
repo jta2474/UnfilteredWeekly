@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Story — Unfiltered Weekly</title>
+<meta name="description" content="A story from Unfiltered Weekly — solo-run, independent news from Louisiana.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Ctext x='32' y='43' font-family='Arial, Helvetica, sans-serif' font-size='25' font-weight='800' text-anchor='middle' fill='%23ffffff'%3EU%3Ctspan fill='%23cc0000'%3EW%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Unfiltered Weekly">
+<meta id="og-title" property="og:title" content="Unfiltered Weekly">
+<meta id="og-desc" property="og:description" content="News, straight — no filter.">
+<meta id="og-url" property="og:url" content="">
+<meta name="twitter:card" content="summary">
+<meta id="tw-title" name="twitter:title" content="Unfiltered Weekly">
+<meta id="tw-desc" name="twitter:description" content="News, straight — no filter.">
+<style>
+  :root {
+    --red: #cc0000; --red-dark: #a30000;
+    --ink: #1a1a1a; --muted: #666; --faint: #767676;
+    --bg: #ffffff; --panel: #f7f7f7; --line: #e2e2e2; --line-dark: #ccc;
+    --nav-bg: #111111; --nav-text: #f2f2f2;
+    --navy-1: #081426; --navy-2: #14304f;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+  .skip { position: absolute; left: -9999px; top: 0; background: #000; color: #fff;
+    padding: 10px 16px; z-index: 200; font-weight: 700; text-decoration: none; }
+  .skip:focus { left: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+  .topbar { background: #000; color: #d9d9d9; font-size: .76rem; }
+  .topbar .wrap { display: flex; justify-content: space-between; align-items: center;
+    height: 34px; }
+  .topbar .tag { font-style: italic; color: #bdbdbd; }
+  .masthead { padding: 18px 0 12px; border-bottom: 4px solid var(--red); }
+  .masthead .name { font-size: 2.7rem; font-weight: 800; letter-spacing: -.02em;
+    line-height: 1; color: #000; text-decoration: none; }
+  .masthead .name span { color: var(--red); }
+  .masthead .sub { margin-top: 6px; font-size: .82rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .14em; font-weight: 600; }
+  nav.mainnav { position: sticky; top: 0; z-index: 50; background: var(--nav-bg);
+    box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+  nav.mainnav .wrap { display: flex; align-items: center; gap: 4px; min-height: 46px;
+    padding-top: 4px; padding-bottom: 4px; flex-wrap: wrap; }
+  nav.mainnav a { color: var(--nav-text); text-decoration: none; font-size: .92rem;
+    font-weight: 600; padding: 6px 12px; border-radius: 3px; white-space: nowrap; }
+  nav.mainnav a:hover { background: #262626; }
+  nav.mainnav a.login { color: #fff; background: var(--red); }
+  nav.mainnav a.login:hover { background: var(--red-dark); }
+  .navsearch { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  .navsearch input { border: 1px solid #444; background: #1d1d1d; color: #fff;
+    border-radius: 3px; padding: 6px 10px; font: inherit; font-size: .88rem; width: 170px; }
+  .navsearch input::placeholder { color: #9a9a9a; }
+  .navsearch button { border: 1px solid #444; background: #262626; color: #f2f2f2;
+    border-radius: 3px; padding: 6px 12px; font: inherit; font-size: .88rem;
+    font-weight: 600; cursor: pointer; }
+  .navsearch button:hover { background: #333; }
+  @media (max-width: 640px) {
+    .masthead .name { font-size: 2rem; }
+    .navsearch input { width: 120px; }
+  }
+  .article { max-width: 760px; margin: 0 auto; padding: 26px 16px 10px; }
+  a.back { font-size: .85rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+  a.back:hover { color: var(--red); text-decoration: underline; }
+  .kicker { font-size: .78rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .12em; color: var(--red); margin-top: 20px; }
+  .kicker .bflag { background: var(--red); color: #fff; padding: 1px 6px;
+    border-radius: 2px; margin-right: 6px; letter-spacing: .08em; }
+  h1 { font-size: 2.3rem; font-weight: 800; line-height: 1.15; letter-spacing: -.01em;
+    margin: 8px 0 10px; color: #111; }
+  @media (max-width: 640px) { h1 { font-size: 1.65rem; } }
+  .byline { font-size: .92rem; color: var(--ink); font-weight: 600; }
+  .meta { font-size: .88rem; color: var(--muted); border-bottom: 1px solid var(--line);
+    padding-bottom: 14px; margin: 6px 0 20px; }
+  .correction { background: #fff8e1; border: 1px solid #e6c34a; border-left: 5px solid #d9a400;
+    border-radius: 4px; padding: 13px 16px; margin-bottom: 22px; font-size: .95rem;
+    line-height: 1.55; }
+  .correction .lbl { font-size: .72rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .12em; color: #8a6400; margin-bottom: 4px; }
+  .correction .cdate { color: var(--muted); font-size: .82rem; margin-top: 6px; }
+  .visual { position: relative; overflow: hidden; background: var(--navy-1);
+    border-radius: 4px; aspect-ratio: 16 / 8; margin-bottom: 22px; }
+  .visual img { position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; display: block; }
+  .visual .ph { position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--navy-2) 0%, var(--navy-1) 70%);
+    display: flex; align-items: center; justify-content: center; }
+  .visual .ph .cat { position: absolute; font-size: 3rem; font-weight: 800;
+    letter-spacing: .04em; text-transform: uppercase; color: rgba(255,255,255,.07);
+    white-space: nowrap; }
+  .visual .ph .mono { position: relative; font-size: 1.6rem; font-weight: 800;
+    letter-spacing: .06em; color: rgba(255,255,255,.85);
+    border: 2px solid rgba(255,255,255,.5); padding: 3px 10px; border-radius: 3px; }
+  .visual .ph .mono em { color: #ff5a5a; font-style: normal; }
+  .body { font-size: 1.1rem; line-height: 1.7; color: #222; white-space: pre-wrap; }
+  .tags { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags a { background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+    padding: 4px 12px; font-size: .82rem; font-weight: 600; text-decoration: none;
+    color: #333; }
+  .tags a:hover { border-color: var(--red); color: var(--red); }
+  .share-row { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line);
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .share-row .lbl { font-size: .78rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .12em; color: var(--muted); }
+  .share-row a, .share-row button { font: inherit; font-size: .88rem; font-weight: 600;
+    border: 1px solid var(--line-dark, #ccc); background: #fff; color: var(--ink);
+    border-radius: 4px; padding: 7px 14px; text-decoration: none; cursor: pointer; }
+  .share-row a:hover, .share-row button:hover { border-color: var(--red); color: var(--red); }
+  .source { margin-top: 30px; background: var(--panel); border: 1px solid var(--line);
+    border-left: 4px solid var(--red); border-radius: 4px; padding: 14px 16px;
+    font-size: .95rem; }
+  .source .lbl { font-size: .72rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .12em; color: var(--red); margin-bottom: 4px; }
+  .source a { color: var(--red); font-weight: 600; }
+  .prevnext { margin-top: 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .prevnext { grid-template-columns: 1fr; } }
+  .prevnext a { border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px;
+    text-decoration: none; display: block; }
+  .prevnext a:hover { border-color: var(--red); }
+  .prevnext .dir { font-size: .72rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .12em; color: var(--red); }
+  .prevnext .t { font-weight: 700; line-height: 1.3; margin-top: 4px; color: #111; }
+  .prevnext .next { text-align: right; }
+  .related { margin-top: 40px; }
+  .related h2 { font-size: 1.3rem; font-weight: 800; border-bottom: 3px solid #111;
+    padding-bottom: 6px; margin: 0 0 16px; }
+  .related h2 .accent { color: var(--red); }
+  .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 700px) { .rel-grid { grid-template-columns: 1fr; } }
+  .rel-card .visual { aspect-ratio: 16 / 9; margin-bottom: 0; }
+  .rel-card a { text-decoration: none; display: block; }
+  .rel-card .headline { font-weight: 700; line-height: 1.25; margin-top: 8px; color: #111;
+    font-size: 1rem; }
+  .rel-card a:hover .headline { color: var(--red); text-decoration: underline; }
+  .rel-card .rmeta { font-size: .78rem; color: var(--muted); margin-top: 4px; }
+  .empty { text-align: center; padding: 70px 20px; color: var(--muted); }
+  .empty .big { font-size: 1.4rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  footer { background: #0d0d0d; color: #cfcfcf; margin-top: 54px; }
+  footer .wrap { padding-top: 30px; padding-bottom: 30px; }
+  footer .fname { font-size: 1.5rem; font-weight: 800; color: #fff; }
+  footer .fname span { color: var(--red); }
+  footer .ftag { font-style: italic; color: #9a9a9a; margin-top: 4px; font-size: .9rem; }
+  footer .flinks { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 22px;
+    font-size: .9rem; font-weight: 600; }
+  footer .flinks a { color: #e6e6e6; text-decoration: none; }
+  footer .flinks a:hover { color: #fff; text-decoration: underline; }
+  footer .fcopy { margin-top: 18px; padding-top: 14px; border-top: 1px solid #2b2b2b;
+    font-size: .8rem; color: #9a9a9a; display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px; }
+  @media print {
+    .topbar, nav.mainnav, footer, .skip, a.back, .share-row, .prevnext,
+    .related, .tags { display: none !important; }
+    body { color: #000; }
+    .article { max-width: none; padding: 0; }
+    .visual { break-inside: avoid; }
+    .source { border: 1px solid #000; background: #fff; }
+    a { color: #000; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span id="today"></span>
+    <span class="tag">News, straight — no filter.</span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="name" href="/">Unfiltered <span>Weekly</span></a>
+    <div class="sub">Solo-run &amp; independent</div>
+  </div>
+</header>
+
+<nav class="mainnav" aria-label="Primary">
+  <div class="wrap">
+    <a href="/">Home</a>
+    <a href="/?cat=Local">Local</a>
+    <a href="/?cat=National">National</a>
+    <a href="/?cat=World">World</a>
+    <a href="/?cat=Community">Community</a>
+    <form class="navsearch" role="search" action="/" method="get">
+      <label class="sr-only" for="nav-q">Search stories</label>
+      <input id="nav-q" name="q" type="search" placeholder="Search stories…" aria-label="Search stories">
+      <button type="submit">Search</button>
+    </form>
+    <a class="login" href="/admin.html">Publisher login</a>
+  </div>
+</nav>
+
+<div class="article">
+  <a class="back" href="/">← Back to the front page</a>
+  <main id="content" tabindex="-1">
+    <div class="empty"><div class="big">Loading…</div></div>
+  </main>
+  <div id="below"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fname">Unfiltered <span>Weekly</span></div>
+    <div class="ftag">News, straight — no filter.</div>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/?cat=Local">Local</a>
+      <a href="/?cat=National">National</a>
+      <a href="/?cat=World">World</a>
+      <a href="/?cat=Community">Community</a>
+      <a href="/about.html">About</a>
+      <a href="/standards.html">Standards</a>
+      <a href="/corrections.html">Corrections</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/feed.xml">RSS Feed</a>
+      <a href="/admin.html">Publisher login</a>
+    </div>
+    <div class="fcopy">
+      <span>© <span id="year"></span> Unfiltered Weekly. All rights reserved.</span>
+      <span>Powered independently from Louisiana.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function excerpt(body, n) {
+  const text = String(body || '').replace(/\s+/g, ' ').trim();
+  return text.length > n ? text.slice(0, n).trimEnd() + '…' : text;
+}
+
+function fmtDateTime(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) +
+    ' · ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+}
+
+function fmtShort(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function readingTime(body) {
+  const words = String(body || '').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
+
+function storyUrl(s) {
+  return s.slug
+    ? '/story.html?slug=' + encodeURIComponent(s.slug)
+    : '/story.html?id=' + encodeURIComponent(s.id);
+}
+
+function visualHtml(s) {
+  if (s.imageUrl) {
+    return `<div class="visual"><img src="${escapeHtml(s.imageUrl)}" alt="${escapeHtml(s.imageAlt || '')}"></div>`;
+  }
+  return `<div class="visual" aria-hidden="true"><div class="ph">
+    <span class="cat">${escapeHtml(s.category)}</span>
+    <span class="mono">U<em>W</em></span>
+  </div></div>`;
+}
+
+function setMeta(id, value) {
+  const el = $(id);
+  if (el) el.setAttribute('content', value);
+}
+
+async function load() {
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const slug = params.get('slug');
+  if (!id && !slug) { location.replace('/404.html'); return; }
+
+  let story;
+  try {
+    const url = slug
+      ? '/api/stories/by-slug/' + encodeURIComponent(slug)
+      : '/api/stories/' + encodeURIComponent(id);
+    const res = await fetch(url);
+    if (res.status === 404) { location.replace('/404.html'); return; }
+    if (!res.ok) throw new Error('Request failed: ' + res.status);
+    story = await res.json();
+  } catch (err) {
+    $('content').innerHTML = `<div class="empty"><div class="big">Could not load this story.</div><div>${escapeHtml(err.message)}</div></div>`;
+    return;
+  }
+
+  document.title = story.headline + ' — Unfiltered Weekly';
+  const desc = excerpt(story.body, 200);
+  setMeta('og-title', story.headline + ' — Unfiltered Weekly');
+  setMeta('og-desc', desc);
+  setMeta('og-url', location.href);
+  setMeta('tw-title', story.headline + ' — Unfiltered Weekly');
+  setMeta('tw-desc', desc);
+
+  const updated = story.updatedAt && story.updatedAt !== story.createdAt
+    ? ` · Updated ${fmtDateTime(story.updatedAt)}` : '';
+
+  const correctionHtml = story.correction ? `
+    <div class="correction" role="note">
+      <div class="lbl">Correction</div>
+      <div>${escapeHtml(story.correction)}</div>
+      ${story.correctionAt ? `<div class="cdate">Corrected ${fmtDateTime(story.correctionAt)}</div>` : ''}
+    </div>` : '';
+
+  const tagsHtml = (story.tags && story.tags.length) ? `
+    <div class="tags" aria-label="Story tags">${story.tags.map((t) =>
+      `<a href="/?q=${encodeURIComponent(t)}">${escapeHtml(t)}</a>`).join('')}</div>` : '';
+
+  const shareUrl = encodeURIComponent(location.href);
+  const shareText = encodeURIComponent(story.headline);
+  const shareHtml = `
+    <div class="share-row">
+      <span class="lbl">Share</span>
+      <button type="button" id="share-copy">Copy link</button>
+      <a href="https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}" target="_blank" rel="noopener noreferrer">Share on X</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
+    </div>`;
+
+  let sourceHtml = '';
+  if (story.sourceName || story.sourceUrl) {
+    const link = story.sourceUrl
+      ? ` — <a href="${escapeHtml(story.sourceUrl)}" target="_blank" rel="noopener noreferrer">Read the original</a>`
+      : '';
+    sourceHtml = `<div class="source"><div class="lbl">Source</div>Originally reported by ${escapeHtml(story.sourceName || story.sourceUrl)}${link}</div>`;
+  }
+
+  $('content').innerHTML = `
+    <div class="kicker">${story.breaking ? '<span class="bflag">Breaking</span>' : ''}${escapeHtml(story.category)}</div>
+    <h1>${escapeHtml(story.headline)}</h1>
+    <div class="byline">By Jhanayvian Amos, Publisher</div>
+    <div class="meta">Published ${fmtDateTime(story.createdAt)}${updated} · ${readingTime(story.body)} min read</div>
+    ${correctionHtml}
+    ${visualHtml(story)}
+    <div class="body">${escapeHtml(story.body)}</div>
+    ${tagsHtml}
+    ${shareHtml}
+    ${sourceHtml}`;
+
+  const copyBtn = $('share-copy');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        copyBtn.textContent = 'Link copied';
+      } catch {
+        copyBtn.textContent = 'Copy failed — copy the address bar';
+      }
+      setTimeout(() => { copyBtn.textContent = 'Copy link'; }, 2500);
+    });
+  }
+
+  try {
+    const res = await fetch('/api/stories');
+    if (!res.ok) return;
+    const all = await res.json();
+    const idx = all.findIndex((s) => s.id === story.id);
+    let below = '';
+
+    const newer = idx > 0 ? all[idx - 1] : null;
+    const older = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
+    if (newer || older) {
+      below += `<nav class="prevnext" aria-label="More stories">
+        <div>${older ? `<a href="${storyUrl(older)}"><div class="dir">← Older story</div><div class="t">${escapeHtml(older.headline)}</div></a>` : ''}</div>
+        <div>${newer ? `<a class="next" href="${storyUrl(newer)}"><div class="dir">Newer story →</div><div class="t">${escapeHtml(newer.headline)}</div></a>` : ''}</div>
+      </nav>`;
+    }
+
+    const related = all.filter((s) => s.category === story.category && s.id !== story.id).slice(0, 3);
+    if (related.length) {
+      below += `<section class="related"><h2>More from <span class="accent">${escapeHtml(story.category)}</span></h2>
+        <div class="rel-grid">${related.map((s) => `
+          <div class="rel-card"><a href="${storyUrl(s)}">
+            ${visualHtml(s)}
+            <div class="headline">${escapeHtml(s.headline)}</div>
+            <div class="rmeta">${fmtShort(s.createdAt)} · ${readingTime(s.body)} min read</div>
+          </a></div>`).join('')}</div></section>`;
+    }
+    $('below').innerHTML = below;
+  } catch { /* related/nav are extras — the story itself already rendered */ }
+}
+
+$('today').textContent = new Date().toLocaleDateString(undefined,
+  { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+$('year').textContent = new Date().getFullYear();
+load();
+</script>
+</body>
+</html>
