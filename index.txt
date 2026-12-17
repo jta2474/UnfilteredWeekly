@@ -4,10 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unfiltered Weekly — News, straight — no filter.</title>
+<meta name="description" content="Solo-run, independent news from Louisiana. Every story credits and links its source.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Ctext x='32' y='43' font-family='Arial, Helvetica, sans-serif' font-size='25' font-weight='800' text-anchor='middle' fill='%23ffffff'%3EU%3Ctspan fill='%23cc0000'%3EW%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unfiltered Weekly">
+<meta property="og:title" content="Unfiltered Weekly — News, straight — no filter.">
+<meta property="og:description" content="Solo-run, independent news from Louisiana. Every story credits and links its source.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Unfiltered Weekly — News, straight — no filter.">
+<meta name="twitter:description" content="Solo-run, independent news from Louisiana. Every story credits and links its source.">
+<link rel="alternate" type="application/rss+xml" title="Unfiltered Weekly RSS" href="/feed.xml">
 <style>
   :root {
     --red: #cc0000; --red-dark: #a30000;
-    --ink: #1a1a1a; --muted: #666; --faint: #8a8a8a;
+    --ink: #1a1a1a; --muted: #666; --faint: #767676;
     --bg: #ffffff; --panel: #f7f7f7; --line: #e2e2e2; --line-dark: #ccc;
     --nav-bg: #111111; --nav-text: #f2f2f2;
     --navy-1: #081426; --navy-2: #14304f;
@@ -19,6 +29,12 @@
     -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+  .skip { position: absolute; left: -9999px; top: 0; background: #000; color: #fff;
+    padding: 10px 16px; z-index: 200; font-weight: 700; text-decoration: none; }
+  .skip:focus { left: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
   .topbar { background: #000; color: #d9d9d9; font-size: .76rem; }
   .topbar .wrap { display: flex; justify-content: space-between; align-items: center;
     height: 34px; }
@@ -31,16 +47,35 @@
     text-transform: uppercase; letter-spacing: .14em; font-weight: 600; }
   nav.mainnav { position: sticky; top: 0; z-index: 50; background: var(--nav-bg);
     box-shadow: 0 1px 4px rgba(0,0,0,.25); }
-  nav.mainnav .wrap { display: flex; align-items: center; gap: 4px; height: 46px; }
+  nav.mainnav .wrap { display: flex; align-items: center; gap: 4px; min-height: 46px;
+    padding-top: 4px; padding-bottom: 4px; flex-wrap: wrap; }
   nav.mainnav a { color: var(--nav-text); text-decoration: none; font-size: .92rem;
     font-weight: 600; padding: 6px 12px; border-radius: 3px; white-space: nowrap; }
   nav.mainnav a:hover { background: #262626; }
-  nav.mainnav a.login { margin-left: auto; color: #fff; background: var(--red); }
+  nav.mainnav a.login { color: #fff; background: var(--red); }
   nav.mainnav a.login:hover { background: var(--red-dark); }
+  .navsearch { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  .navsearch input { border: 1px solid #444; background: #1d1d1d; color: #fff;
+    border-radius: 3px; padding: 6px 10px; font: inherit; font-size: .88rem; width: 170px; }
+  .navsearch input::placeholder { color: #9a9a9a; }
+  .navsearch button { border: 1px solid #444; background: #262626; color: #f2f2f2;
+    border-radius: 3px; padding: 6px 12px; font: inherit; font-size: .88rem;
+    font-weight: 600; cursor: pointer; }
+  .navsearch button:hover { background: #333; }
   @media (max-width: 640px) {
-    nav.mainnav .wrap { overflow-x: auto; }
     .masthead .name { font-size: 2rem; }
+    .navsearch input { width: 120px; }
   }
+  .breaking { background: #000; color: #fff; border-bottom: 3px solid var(--red); }
+  .breaking .wrap { display: flex; align-items: center; gap: 14px; min-height: 42px;
+    padding-top: 6px; padding-bottom: 6px; }
+  .breaking .blabel { background: var(--red); color: #fff; font-weight: 800;
+    font-size: .78rem; letter-spacing: .14em; padding: 4px 10px; border-radius: 2px;
+    white-space: nowrap; animation: bpulse 1.2s ease-in-out infinite; }
+  @keyframes bpulse { 50% { opacity: .5; } }
+  @media (prefers-reduced-motion: reduce) { .breaking .blabel { animation: none; } }
+  .breaking a { color: #fff; text-decoration: none; font-weight: 700; font-size: 1rem; }
+  .breaking a:hover { text-decoration: underline; }
   .ticker { background: var(--red); color: #fff; }
   .ticker .wrap { display: flex; align-items: center; gap: 14px; min-height: 38px;
     padding-top: 6px; padding-bottom: 6px; }
@@ -52,6 +87,8 @@
   .ticker a:hover { text-decoration: underline; }
   .kicker { font-size: .72rem; font-weight: 800; text-transform: uppercase;
     letter-spacing: .12em; color: var(--red); margin-bottom: 5px; }
+  .kicker .bflag { background: var(--red); color: #fff; padding: 1px 6px;
+    border-radius: 2px; margin-right: 6px; }
   .meta { font-size: .8rem; color: var(--muted); margin-top: 6px; }
   .meta .src { color: var(--ink); font-weight: 600; }
   a.story-link { text-decoration: none; display: block; }
@@ -86,6 +123,9 @@
     border-bottom: 3px solid #111; padding-bottom: 6px; margin: 34px 0 16px;
     scroll-margin-top: 70px; }
   h2.section-title .accent { color: var(--red); }
+  .view-head { padding-top: 22px; }
+  .view-head h1 { font-size: 1.9rem; font-weight: 800; margin: 0 0 4px; }
+  .view-head .count { color: var(--muted); font-size: .92rem; margin-bottom: 8px; }
   .latest-grid { display: grid; grid-template-columns: 1fr 320px; gap: 30px; }
   @media (max-width: 860px) { .latest-grid { grid-template-columns: 1fr; } }
   .row-item { display: grid; grid-template-columns: 190px 1fr; gap: 16px;
@@ -115,7 +155,17 @@
   .card p { margin: 5px 0 0; font-size: .9rem; line-height: 1.5; color: #444; }
   .empty { text-align: center; padding: 70px 20px; color: var(--muted); }
   .empty .big { font-size: 1.4rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-  footer { background: #0d0d0d; color: #cfcfcf; margin-top: 54px; }
+  .about-strip { background: var(--panel); border-top: 1px solid var(--line);
+    margin-top: 54px; }
+  .about-strip .wrap { padding-top: 18px; padding-bottom: 18px; display: flex;
+    flex-wrap: wrap; gap: 8px 26px; align-items: baseline; }
+  .about-strip p { margin: 0; font-size: .92rem; color: #444; max-width: 640px;
+    line-height: 1.5; }
+  .about-strip nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  .about-strip nav a { font-weight: 700; font-size: .9rem; color: var(--red);
+    text-decoration: none; }
+  .about-strip nav a:hover { text-decoration: underline; }
+  footer { background: #0d0d0d; color: #cfcfcf; }
   footer .wrap { padding-top: 30px; padding-bottom: 30px; }
   footer .fname { font-size: 1.5rem; font-weight: 800; color: #fff; }
   footer .fname span { color: var(--red); }
@@ -125,11 +175,12 @@
   footer .flinks a { color: #e6e6e6; text-decoration: none; }
   footer .flinks a:hover { color: #fff; text-decoration: underline; }
   footer .fcopy { margin-top: 18px; padding-top: 14px; border-top: 1px solid #2b2b2b;
-    font-size: .8rem; color: #8a8a8a; display: flex; justify-content: space-between;
+    font-size: .8rem; color: #9a9a9a; display: flex; justify-content: space-between;
     flex-wrap: wrap; gap: 8px; }
 </style>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 
 <div class="topbar">
   <div class="wrap">
@@ -145,23 +196,43 @@
   </div>
 </header>
 
-<nav class="mainnav">
+<nav class="mainnav" aria-label="Primary">
   <div class="wrap">
     <a href="/">Home</a>
-    <a href="#local">Local</a>
-    <a href="#national">National</a>
-    <a href="#world">World</a>
-    <a href="#community">Community</a>
+    <a href="/?cat=Local">Local</a>
+    <a href="/?cat=National">National</a>
+    <a href="/?cat=World">World</a>
+    <a href="/?cat=Community">Community</a>
+    <form class="navsearch" role="search" action="/" method="get">
+      <label class="sr-only" for="nav-q">Search stories</label>
+      <input id="nav-q" name="q" type="search" placeholder="Search stories…" aria-label="Search stories">
+      <button type="submit">Search</button>
+    </form>
     <a class="login" href="/admin.html">Publisher login</a>
   </div>
 </nav>
 
+<div id="breaking"></div>
 <div id="ticker"></div>
 
 <div class="wrap">
-  <main id="content">
+  <main id="content" tabindex="-1">
     <div class="empty"><div class="big">Loading the latest…</div></div>
   </main>
+</div>
+
+<div class="about-strip">
+  <div class="wrap">
+    <p><strong>About this outlet:</strong> Unfiltered Weekly is a solo-run,
+      independent news site from Louisiana. Every story credits and links its
+      source, and corrections are made openly.</p>
+    <nav aria-label="About this outlet">
+      <a href="/about.html">About</a>
+      <a href="/standards.html">Standards</a>
+      <a href="/corrections.html">Corrections</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
 </div>
 
 <footer>
@@ -170,15 +241,20 @@
     <div class="ftag">News, straight — no filter.</div>
     <div class="flinks">
       <a href="/">Home</a>
-      <a href="#local">Local</a>
-      <a href="#national">National</a>
-      <a href="#world">World</a>
-      <a href="#community">Community</a>
+      <a href="/?cat=Local">Local</a>
+      <a href="/?cat=National">National</a>
+      <a href="/?cat=World">World</a>
+      <a href="/?cat=Community">Community</a>
+      <a href="/about.html">About</a>
+      <a href="/standards.html">Standards</a>
+      <a href="/corrections.html">Corrections</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/feed.xml">RSS Feed</a>
       <a href="/admin.html">Publisher login</a>
     </div>
     <div class="fcopy">
       <span>© <span id="year"></span> Unfiltered Weekly. All rights reserved.</span>
-      <span>Solo-run &amp; independent.</span>
+      <span>Powered independently from Louisiana.</span>
     </div>
   </div>
 </footer>
@@ -188,7 +264,7 @@ const $ = (id) => document.getElementById(id);
 const CATEGORIES = ['Local', 'National', 'World', 'Community'];
 
 function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, (c) =>
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
@@ -210,18 +286,35 @@ function timeAgo(iso) {
   return Math.floor(secs / 86400) + ' day' + (secs >= 172800 ? 's' : '') + ' ago';
 }
 
-function metaLine(s) {
-  const src = s.sourceName ? ` · Source: <span class="src">${escapeHtml(s.sourceName)}</span>` : '';
-  return `<div class="meta">${fmtTime(s.createdAt)}${src}</div>`;
+function readingTime(body) {
+  const words = String(body || '').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
 }
 
-function storyUrl(s) { return '/story.html?id=' + encodeURIComponent(s.id); }
+function metaLine(s) {
+  let out = fmtTime(s.createdAt);
+  if (s.updatedAt && s.updatedAt !== s.createdAt) out += ` · Updated ${fmtTime(s.updatedAt)}`;
+  out += ` · ${readingTime(s.body)} min read`;
+  const src = s.sourceName ? ` · Source: <span class="src">${escapeHtml(s.sourceName)}</span>` : '';
+  return `<div class="meta">${out}${src}</div>`;
+}
+
+function storyUrl(s) {
+  return s.slug
+    ? '/story.html?slug=' + encodeURIComponent(s.slug)
+    : '/story.html?id=' + encodeURIComponent(s.id);
+}
+
+function kickerHtml(s, extra) {
+  const flag = s.breaking ? '<span class="bflag">Breaking</span>' : '';
+  return `<div class="kicker">${flag}${escapeHtml(extra || s.category)}</div>`;
+}
 
 function visualHtml(s, ratioClass) {
   if (s.imageUrl) {
-    return `<div class="visual ${ratioClass}"><img src="${escapeHtml(s.imageUrl)}" alt="" loading="lazy"></div>`;
+    return `<div class="visual ${ratioClass}"><img src="${escapeHtml(s.imageUrl)}" alt="${escapeHtml(s.imageAlt || '')}" loading="lazy"></div>`;
   }
-  return `<div class="visual ${ratioClass}"><div class="ph">
+  return `<div class="visual ${ratioClass}" aria-hidden="true"><div class="ph">
     <span class="cat">${escapeHtml(s.category)}</span>
     <span class="mono">U<em>W</em></span>
   </div></div>`;
@@ -232,17 +325,17 @@ function heroHtml(top, secondary) {
     <div class="item">
       <a class="story-link" href="${storyUrl(s)}">
         ${visualHtml(s, 'ratio-sm')}
-        <div class="kicker" style="margin-top:9px">${escapeHtml(s.category)}</div>
+        <div style="margin-top:9px">${kickerHtml(s)}</div>
         <div class="headline">${escapeHtml(s.headline)}</div>
         ${metaLine(s)}
       </a>
     </div>`).join('');
   return `
-  <section class="hero-grid">
+  <section class="hero-grid" aria-label="Top stories">
     <div class="hero-card">
       <a class="story-link" href="${storyUrl(top)}">
         ${visualHtml(top, 'ratio')}
-        <div class="kicker" style="margin-top:12px">Top Story · ${escapeHtml(top.category)}</div>
+        <div style="margin-top:12px">${kickerHtml(top, 'Top Story · ' + top.category)}</div>
         <div class="headline">${escapeHtml(top.headline)}</div>
         <p>${escapeHtml(excerpt(top.body, 300))}</p>
         ${metaLine(top)}
@@ -255,10 +348,10 @@ function heroHtml(top, secondary) {
 function rowHtml(s) {
   return `
   <div class="row-item">
-    <a class="story-link" href="${storyUrl(s)}">${visualHtml(s, 'ratio')}</a>
+    <a class="story-link" href="${storyUrl(s)}" aria-hidden="true" tabindex="-1">${visualHtml(s, 'ratio')}</a>
     <div>
       <a class="story-link" href="${storyUrl(s)}">
-        <div class="kicker">${escapeHtml(s.category)}</div>
+        ${kickerHtml(s)}
         <div class="headline">${escapeHtml(s.headline)}</div>
         <p>${escapeHtml(excerpt(s.body, 170))}</p>
         ${metaLine(s)}
@@ -272,7 +365,7 @@ function cardHtml(s) {
   <div class="card">
     <a class="story-link" href="${storyUrl(s)}">
       ${visualHtml(s, 'ratio')}
-      <div class="kicker" style="margin-top:10px">${escapeHtml(s.category)}</div>
+      <div style="margin-top:10px">${kickerHtml(s)}</div>
       <div class="headline">${escapeHtml(s.headline)}</div>
       <p>${escapeHtml(excerpt(s.body, 130))}</p>
       ${metaLine(s)}
@@ -286,7 +379,89 @@ function railHtml(stories) {
       <a href="${storyUrl(s)}">${escapeHtml(s.headline)}</a>
       <span class="when">${escapeHtml(s.category)} · ${timeAgo(s.createdAt)}</span>
     </div></li>`).join('');
-  return `<aside class="rail"><h3>Most Recent</h3><ol>${items}</ol></aside>`;
+  return `<aside class="rail" aria-label="Most recent stories"><h3>Most Recent</h3><ol>${items}</ol></aside>`;
+}
+
+function renderBreaking(stories) {
+  const b = stories.find((s) => s.breaking);
+  $('breaking').innerHTML = b ? `
+  <div class="breaking"><div class="wrap">
+    <span class="blabel">Breaking</span>
+    <a href="${storyUrl(b)}">${escapeHtml(b.headline)}</a>
+  </div></div>` : '';
+}
+
+function renderTicker(stories) {
+  $('ticker').innerHTML = stories.length ? `
+  <div class="ticker"><div class="wrap">
+    <span class="label">The Latest</span>
+    <span class="items">${stories.slice(0, 3).map((s) =>
+      `<a href="${storyUrl(s)}">${escapeHtml(s.headline)}</a>`).join('')}</span>
+  </div></div>` : '';
+}
+
+function renderHome(stories) {
+  if (!stories.length) {
+    $('content').innerHTML = `
+      <div class="empty">
+        <div class="big">No stories published yet</div>
+        <div>The first story will appear here as soon as it's published.</div>
+      </div>`;
+    return;
+  }
+  const top = stories.find((s) => s.featured) || stories[0];
+  const rest = stories.filter((s) => s.id !== top.id);
+  const secondary = rest.slice(0, 2);
+  const afterHero = rest.slice(2);
+
+  let html = heroHtml(top, secondary);
+  html += `<h2 class="section-title">The <span class="accent">Latest</span></h2>
+  <div class="latest-grid">
+    <div>${afterHero.length
+      ? afterHero.map(rowHtml).join('')
+      : '<div class="empty" style="padding:28px 10px"><div>More stories are on the way.</div></div>'}</div>
+    ${railHtml(stories)}
+  </div>`;
+
+  for (const cat of CATEGORIES) {
+    const items = stories.filter((s) => s.category === cat);
+    if (!items.length) continue;
+    html += `<h2 class="section-title">${escapeHtml(cat)}</h2>
+    <div class="card-grid">${items.map(cardHtml).join('')}</div>`;
+  }
+  $('content').innerHTML = html;
+}
+
+function renderCategory(stories, cat) {
+  document.title = cat + ' — Unfiltered Weekly';
+  const items = stories.filter((s) => s.category === cat);
+  let html = `<div class="view-head"><h1>${escapeHtml(cat)}</h1>
+    <div class="count">${items.length} ${items.length === 1 ? 'story' : 'stories'}</div></div>`;
+  if (!items.length) {
+    html += `<div class="empty"><div class="big">No ${escapeHtml(cat)} stories yet</div>
+      <div>Stories filed under ${escapeHtml(cat)} will appear here.</div></div>`;
+  } else {
+    html += heroHtml(items[0], []);
+    const rest = items.slice(1);
+    if (rest.length) html += `<div class="card-grid" style="margin-top:22px">${rest.map(cardHtml).join('')}</div>`;
+  }
+  $('content').innerHTML = html;
+}
+
+function renderSearch(stories, q) {
+  document.title = 'Search: ' + q + ' — Unfiltered Weekly';
+  const needle = q.toLowerCase();
+  const matches = stories.filter((s) =>
+    s.headline.toLowerCase().includes(needle) ||
+    s.body.toLowerCase().includes(needle) ||
+    (s.tags || []).some((t) => t.toLowerCase().includes(needle)));
+  let html = `<div class="view-head"><h1>Search results</h1>
+    <div class="count">${matches.length} ${matches.length === 1 ? 'result' : 'results'} for “${escapeHtml(q)}”</div></div>`;
+  html += matches.length
+    ? matches.map(rowHtml).join('')
+    : `<div class="empty"><div class="big">Nothing matched</div>
+       <div>Try different words, or browse the sections above.</div></div>`;
+  $('content').innerHTML = html;
 }
 
 async function load() {
@@ -300,46 +475,20 @@ async function load() {
     return;
   }
 
-  if (!stories.length) {
-    $('ticker').innerHTML = '';
-    $('content').innerHTML = `
-      <div class="empty">
-        <div class="big">No stories published yet</div>
-        <div>The first story will appear here as soon as it's published.</div>
-      </div>`;
-    return;
+  renderBreaking(stories);
+  renderTicker(stories);
+
+  const params = new URLSearchParams(location.search);
+  const q = (params.get('q') || '').trim();
+  const cat = params.get('cat');
+  if (q) {
+    $('nav-q').value = q;
+    renderSearch(stories, q);
+  } else if (cat && CATEGORIES.includes(cat)) {
+    renderCategory(stories, cat);
+  } else {
+    renderHome(stories);
   }
-
-  $('ticker').innerHTML = `
-  <div class="ticker"><div class="wrap">
-    <span class="label">The Latest</span>
-    <span class="items">${stories.slice(0, 3).map((s) =>
-      `<a href="${storyUrl(s)}">${escapeHtml(s.headline)}</a>`).join('')}</span>
-  </div></div>`;
-
-  const top = stories.find((s) => s.featured) || stories[0];
-  const rest = stories.filter((s) => s.id !== top.id);
-  const secondary = rest.slice(0, 2);
-  const afterHero = rest.slice(2);
-
-  let html = heroHtml(top, secondary);
-
-  html += `<h2 class="section-title">The <span class="accent">Latest</span></h2>
-  <div class="latest-grid">
-    <div>${afterHero.length
-      ? afterHero.map(rowHtml).join('')
-      : '<div class="empty" style="padding:28px 10px"><div>More stories are on the way.</div></div>'}</div>
-    ${railHtml(stories)}
-  </div>`;
-
-  for (const cat of CATEGORIES) {
-    const items = stories.filter((s) => s.category === cat);
-    if (!items.length) continue;
-    html += `<h2 class="section-title" id="${cat.toLowerCase()}">${escapeHtml(cat)}</h2>
-    <div class="card-grid">${items.map(cardHtml).join('')}</div>`;
-  }
-
-  $('content').innerHTML = html;
 }
 
 $('today').textContent = new Date().toLocaleDateString(undefined,
