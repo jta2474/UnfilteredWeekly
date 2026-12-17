@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unfiltered Weekly</title>
+<style>
+  :root {
+    --ink: #14161a; --paper: #fdfcf9; --muted: #6b7280; --rule: #d8d5cc;
+    --accent: #8a1f1f; --card: #ffffff; --border: #e3e1d9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#eceae4; --paper:#121316; --muted:#9aa1ad; --rule:#33363d;
+      --accent:#e0685c; --card:#1a1c20; --border:#2c2f36; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--paper); color: var(--ink);
+    font-family: Georgia, 'Times New Roman', Times, serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 56px; }
+  header.masthead { text-align: center; border-bottom: 3px double var(--rule);
+    padding-bottom: 14px; margin-bottom: 6px; }
+  .masthead .name { font-size: 2.6rem; font-weight: 700; letter-spacing: .01em;
+    margin: 6px 0 2px; }
+  .masthead .tagline { font-style: italic; color: var(--muted); font-size: 1rem; }
+  .masthead .dateline { display:flex; justify-content: space-between;
+    font-family: system-ui, sans-serif; font-size: .78rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .08em; margin-top: 10px; }
+  .kicker { font-family: system-ui, sans-serif; font-size: .72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .12em; color: var(--accent); }
+  .topstory { border-bottom: 1px solid var(--rule); padding: 20px 0 22px; }
+  .topstory h2 { font-size: 2rem; line-height: 1.15; margin: 6px 0 8px; }
+  .topstory p { font-size: 1.05rem; line-height: 1.55; margin: 0 0 8px; }
+  h3.section { font-family: system-ui, sans-serif; font-size: .8rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .12em; border-bottom: 2px solid var(--ink);
+    padding-bottom: 4px; margin: 28px 0 12px; }
+  .meta { font-family: system-ui, sans-serif; font-size: .8rem; color: var(--muted); }
+  .meta .src { color: var(--ink); }
+  a.story-link { color: inherit; text-decoration: none; }
+  a.story-link:hover h2, a.story-link:hover .t { text-decoration: underline; }
+  .item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .item .t { font-size: 1.2rem; font-weight: 700; line-height: 1.25; margin: 3px 0 4px; }
+  .item p { margin: 0 0 5px; line-height: 1.5; font-size: .98rem; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; }
+    .masthead .name { font-size: 2rem; } .topstory h2 { font-size: 1.55rem; } }
+  .empty { text-align: center; padding: 56px 20px; color: var(--muted); }
+  .empty .big { font-size: 1.3rem; color: var(--ink); margin-bottom: 6px; }
+  footer { margin-top: 44px; border-top: 3px double var(--rule); padding-top: 12px;
+    font-family: system-ui, sans-serif; font-size: .8rem; color: var(--muted);
+    display: flex; justify-content: space-between; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="name">Unfiltered Weekly</div>
+    <div class="tagline">News, straight — no filter.</div>
+    <div class="dateline"><span id="today"></span><span>Solo-run &amp; independent</span></div>
+  </header>
+
+  <main id="content">
+    <div class="empty"><div class="big">Loading…</div></div>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Unfiltered Weekly</span>
+    <a href="/admin.html">Publisher login</a>
+  </footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function excerpt(body, n) {
+  const text = String(body || '').replace(/\s+/g, ' ').trim();
+  return text.length > n ? text.slice(0, n).trimEnd() + '…' : text;
+}
+
+function fmtTime(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) +
+    ' · ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+}
+
+function metaLine(s) {
+  const src = s.sourceName ? ` · Source: <span class="src">${escapeHtml(s.sourceName)}</span>` : '';
+  return `<div class="meta">${escapeHtml(s.category)} · ${fmtTime(s.createdAt)}${src}</div>`;
+}
+
+function itemHtml(s) {
+  return `
+  <div class="item">
+    <a class="story-link" href="/story.html?id=${encodeURIComponent(s.id)}">
+      <div class="kicker">${escapeHtml(s.category)}</div>
+      <div class="t">${escapeHtml(s.headline)}</div>
+      <p>${escapeHtml(excerpt(s.body, 180))}</p>
+      ${metaLine(s)}
+    </a>
+  </div>`;
+}
+
+async function load() {
+  let stories;
+  try {
+    const res = await fetch('/api/stories');
+    if (!res.ok) throw new Error('Request failed: ' + res.status);
+    stories = await res.json();
+  } catch (err) {
+    $('content').innerHTML = `<div class="empty"><div class="big">Could not load stories.</div><div>${escapeHtml(err.message)}</div></div>`;
+    return;
+  }
+
+  if (!stories.length) {
+    $('content').innerHTML = `
+      <div class="empty">
+        <div class="big">No stories published yet</div>
+        <div>The first story will appear here as soon as it's published.</div>
+      </div>`;
+    return;
+  }
+
+  const top = stories.find((s) => s.featured) || stories[0];
+  const rest = stories.filter((s) => s.id !== top.id);
+
+  let html = `
+  <section class="topstory">
+    <a class="story-link" href="/story.html?id=${encodeURIComponent(top.id)}">
+      <div class="kicker">Top Story · ${escapeHtml(top.category)}</div>
+      <h2>${escapeHtml(top.headline)}</h2>
+      <p>${escapeHtml(excerpt(top.body, 320))}</p>
+      ${metaLine(top)}
+    </a>
+  </section>`;
+
+  if (rest.length) {
+    html += `<h3 class="section">Latest</h3>` + rest.slice(0, 6).map(itemHtml).join('');
+
+    const byCategory = {};
+    for (const s of rest) (byCategory[s.category] = byCategory[s.category] || []).push(s);
+    for (const cat of ['Local', 'National', 'World', 'Community']) {
+      const items = byCategory[cat];
+      if (!items || !items.length) continue;
+      html += `<h3 class="section">${escapeHtml(cat)}</h3><div class="grid">` +
+        items.map(itemHtml).join('') + `</div>`;
+    }
+  }
+
+  $('content').innerHTML = html;
+}
+
+$('today').textContent = new Date().toLocaleDateString(undefined,
+  { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+$('year').textContent = new Date().getFullYear();
+load();
+</script>
+</body>
+</html>
