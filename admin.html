@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publisher — Unfiltered Weekly</title>
+<style>
+  :root {
+    --ink: #14161a; --paper: #fdfcf9; --muted: #6b7280; --rule: #d8d5cc;
+    --accent: #8a1f1f; --card: #ffffff; --card2: #f2f0ea; --border: #e3e1d9;
+    --danger: #b3261e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#eceae4; --paper:#121316; --muted:#9aa1ad; --rule:#33363d;
+      --accent:#e0685c; --card:#1a1c20; --card2:#22242a; --border:#2c2f36;
+      --danger:#e0685c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--paper); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 56px; }
+  h1 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.7rem; margin: 6px 0 4px; }
+  h2 { font-size: .82rem; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--muted); margin: 26px 0 10px; }
+  .sub { color: var(--muted); font-size: .92rem; margin: 0 0 8px; }
+  form { background: var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:16px; margin-top:14px; display:grid; gap:10px; }
+  label { font-size:.82rem; color: var(--muted); display:grid; gap:4px; }
+  label.check { display:flex; align-items:center; gap:8px; font-size:.9rem; color: var(--ink); }
+  label.check input { width:auto; }
+  input, textarea, select { width:100%; padding:10px; border-radius:8px;
+    border:1px solid var(--border); background: var(--card2); color: var(--ink);
+    font: inherit; font-size:.95rem; }
+  textarea { resize: vertical; min-height: 140px; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border:1px solid var(--border);
+    background: var(--card2); color: var(--ink); padding: 9px 14px; }
+  button.primary { background: var(--accent); border-color: var(--accent); color:#fff; font-weight:600; }
+  button.danger { color: var(--danger); }
+  button.small { padding: 5px 10px; font-size:.84rem; }
+  .item { background: var(--card); border:1px solid var(--border); border-radius:10px;
+    padding:12px; margin-bottom:8px; display:flex; justify-content:space-between;
+    gap:12px; align-items:flex-start; }
+  .item .t { font-weight:600; }
+  .item .meta { color: var(--muted); font-size:.8rem; margin-top:2px; }
+  .empty { color: var(--muted); font-size:.92rem; padding:6px 2px; }
+  .msg { font-size:.9rem; margin-top:10px; }
+  .msg.err { color: var(--danger); }
+  .msg.ok { color: green; }
+  a.back { font-size:.85rem; color: var(--muted); text-decoration:none; }
+  a.back:hover { text-decoration: underline; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← View the site</a>
+  <h1>Publisher</h1>
+  <p class="sub">Post and manage stories for Unfiltered Weekly.</p>
+
+  <section id="login-view" hidden>
+    <form id="login-form">
+      <label>Password
+        <input type="password" id="login-password" required autocomplete="current-password"
+          placeholder="Publisher password">
+      </label>
+      <button type="submit" class="primary">Log in</button>
+      <div class="msg err" id="login-msg"></div>
+    </form>
+  </section>
+
+  <section id="app-view" hidden>
+    <form id="publish-form">
+      <label>Headline
+        <input id="f-headline" required maxlength="200" placeholder="Write the headline">
+      </label>
+      <label>Story
+        <textarea id="f-body" required maxlength="20000" placeholder="Write the story in your own words…"></textarea>
+      </label>
+      <label>Category
+        <select id="f-category">
+          <option>Local</option>
+          <option>National</option>
+          <option>World</option>
+          <option>Community</option>
+        </select>
+      </label>
+      <label>Source name
+        <input id="f-source-name" maxlength="200" placeholder="e.g. Associated Press, Lafayette Daily Advertiser">
+      </label>
+      <label>Source URL
+        <input id="f-source-url" type="url" maxlength="1000" placeholder="https://… (link to the original reporting)">
+      </label>
+      <label class="check">
+        <input type="checkbox" id="f-featured"> Feature this as the Top Story
+      </label>
+      <button type="submit" class="primary">Publish story</button>
+      <div class="msg" id="publish-msg"></div>
+    </form>
+
+    <h2>Published stories</h2>
+    <div id="story-list"><div class="empty">Loading…</div></div>
+  </section>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+async function api(method, url, body) {
+  const res = await fetch(url, {
+    method,
+    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!res.ok && res.status !== 204) {
+    let msg = 'Request failed: ' + res.status;
+    try { const j = await res.json(); if (j.error) msg = j.error; } catch {}
+    throw new Error(msg);
+  }
+  return res.status === 204 ? null : res.json();
+}
+
+async function checkLogin() {
+  try {
+    await api('GET', '/api/admin/me');
+    $('login-view').hidden = true;
+    $('app-view').hidden = false;
+    loadStories();
+  } catch {
+    $('app-view').hidden = true;
+    $('login-view').hidden = false;
+  }
+}
+
+$('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('login-msg').textContent = '';
+  try {
+    await api('POST', '/api/admin/login', { password: $('login-password').value });
+    $('login-password').value = '';
+    checkLogin();
+  } catch (err) {
+    $('login-msg').textContent = err.message;
+  }
+});
+
+async function loadStories() {
+  let stories;
+  try {
+    stories = await api('GET', '/api/stories');
+  } catch (err) {
+    $('story-list').innerHTML = `<div class="empty">Could not load stories: ${escapeHtml(err.message)}</div>`;
+    return;
+  }
+  if (!stories.length) {
+    $('story-list').innerHTML = '<div class="empty">No stories published yet.</div>';
+    return;
+  }
+  $('story-list').innerHTML = stories.map((s) => `
+    <div class="item">
+      <div>
+        <div class="t">${escapeHtml(s.headline)}${s.featured ? ' ⭐' : ''}</div>
+        <div class="meta">${escapeHtml(s.category)} · ${new Date(s.createdAt).toLocaleString(undefined,
+          { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</div>
+      </div>
+      <button class="small danger" data-del="${escapeHtml(s.id)}">Delete</button>
+    </div>`).join('');
+}
+
+$('story-list').addEventListener('click', async (e) => {
+  const id = e.target.dataset && e.target.dataset.del;
+  if (!id) return;
+  if (!confirm('Delete this story?')) return;
+  try {
+    await api('DELETE', '/api/stories/' + encodeURIComponent(id));
+    loadStories();
+  } catch (err) { alert(err.message); }
+});
+
+$('publish-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = $('publish-msg');
+  msg.textContent = '';
+  msg.className = 'msg';
+  const body = {
+    headline: $('f-headline').value.trim(),
+    body: $('f-body').value.trim(),
+    category: $('f-category').value,
+    sourceName: $('f-source-name').value.trim(),
+    sourceUrl: $('f-source-url').value.trim(),
+    featured: $('f-featured').checked,
+  };
+  if (!body.headline || !body.body) return;
+  try {
+    await api('POST', '/api/stories', body);
+    e.target.reset();
+    msg.textContent = 'Published. It is live on the front page now.';
+    msg.className = 'msg ok';
+    loadStories();
+  } catch (err) {
+    msg.textContent = err.message;
+    msg.className = 'msg err';
+  }
+});
+
+checkLogin();
+</script>
+</body>
+</html>
