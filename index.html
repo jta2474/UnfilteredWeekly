@@ -3,74 +3,189 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Unfiltered Weekly</title>
+<title>Unfiltered Weekly — News, straight — no filter.</title>
 <style>
   :root {
-    --ink: #14161a; --paper: #fdfcf9; --muted: #6b7280; --rule: #d8d5cc;
-    --accent: #8a1f1f; --card: #ffffff; --border: #e3e1d9;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink:#eceae4; --paper:#121316; --muted:#9aa1ad; --rule:#33363d;
-      --accent:#e0685c; --card:#1a1c20; --border:#2c2f36; }
+    --red: #cc0000; --red-dark: #a30000;
+    --ink: #1a1a1a; --muted: #666; --faint: #8a8a8a;
+    --bg: #ffffff; --panel: #f7f7f7; --line: #e2e2e2; --line-dark: #ccc;
+    --nav-bg: #111111; --nav-text: #f2f2f2;
+    --navy-1: #081426; --navy-2: #14304f;
   }
   * { box-sizing: border-box; }
-  body { margin:0; background: var(--paper); color: var(--ink);
-    font-family: Georgia, 'Times New Roman', Times, serif; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 56px; }
-  header.masthead { text-align: center; border-bottom: 3px double var(--rule);
-    padding-bottom: 14px; margin-bottom: 6px; }
-  .masthead .name { font-size: 2.6rem; font-weight: 700; letter-spacing: .01em;
-    margin: 6px 0 2px; }
-  .masthead .tagline { font-style: italic; color: var(--muted); font-size: 1rem; }
-  .masthead .dateline { display:flex; justify-content: space-between;
-    font-family: system-ui, sans-serif; font-size: .78rem; color: var(--muted);
-    text-transform: uppercase; letter-spacing: .08em; margin-top: 10px; }
-  .kicker { font-family: system-ui, sans-serif; font-size: .72rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: .12em; color: var(--accent); }
-  .topstory { border-bottom: 1px solid var(--rule); padding: 20px 0 22px; }
-  .topstory h2 { font-size: 2rem; line-height: 1.15; margin: 6px 0 8px; }
-  .topstory p { font-size: 1.05rem; line-height: 1.55; margin: 0 0 8px; }
-  h3.section { font-family: system-ui, sans-serif; font-size: .8rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: .12em; border-bottom: 2px solid var(--ink);
-    padding-bottom: 4px; margin: 28px 0 12px; }
-  .meta { font-family: system-ui, sans-serif; font-size: .8rem; color: var(--muted); }
-  .meta .src { color: var(--ink); }
-  a.story-link { color: inherit; text-decoration: none; }
-  a.story-link:hover h2, a.story-link:hover .t { text-decoration: underline; }
-  .item { padding: 12px 0; border-bottom: 1px solid var(--border); }
-  .item .t { font-size: 1.2rem; font-weight: 700; line-height: 1.25; margin: 3px 0 4px; }
-  .item p { margin: 0 0 5px; line-height: 1.5; font-size: .98rem; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
-  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; }
-    .masthead .name { font-size: 2rem; } .topstory h2 { font-size: 1.55rem; } }
-  .empty { text-align: center; padding: 56px 20px; color: var(--muted); }
-  .empty .big { font-size: 1.3rem; color: var(--ink); margin-bottom: 6px; }
-  footer { margin-top: 44px; border-top: 3px double var(--rule); padding-top: 12px;
-    font-family: system-ui, sans-serif; font-size: .8rem; color: var(--muted);
-    display: flex; justify-content: space-between; }
-  footer a { color: var(--muted); }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+  .topbar { background: #000; color: #d9d9d9; font-size: .76rem; }
+  .topbar .wrap { display: flex; justify-content: space-between; align-items: center;
+    height: 34px; }
+  .topbar .tag { font-style: italic; color: #bdbdbd; }
+  .masthead { padding: 18px 0 12px; border-bottom: 4px solid var(--red); }
+  .masthead .name { font-size: 2.7rem; font-weight: 800; letter-spacing: -.02em;
+    line-height: 1; color: #000; text-decoration: none; }
+  .masthead .name span { color: var(--red); }
+  .masthead .sub { margin-top: 6px; font-size: .82rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .14em; font-weight: 600; }
+  nav.mainnav { position: sticky; top: 0; z-index: 50; background: var(--nav-bg);
+    box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+  nav.mainnav .wrap { display: flex; align-items: center; gap: 4px; height: 46px; }
+  nav.mainnav a { color: var(--nav-text); text-decoration: none; font-size: .92rem;
+    font-weight: 600; padding: 6px 12px; border-radius: 3px; white-space: nowrap; }
+  nav.mainnav a:hover { background: #262626; }
+  nav.mainnav a.login { margin-left: auto; color: #fff; background: var(--red); }
+  nav.mainnav a.login:hover { background: var(--red-dark); }
+  @media (max-width: 640px) {
+    nav.mainnav .wrap { overflow-x: auto; }
+    .masthead .name { font-size: 2rem; }
+  }
+  .ticker { background: var(--red); color: #fff; }
+  .ticker .wrap { display: flex; align-items: center; gap: 14px; min-height: 38px;
+    padding-top: 6px; padding-bottom: 6px; }
+  .ticker .label { font-weight: 800; font-size: .78rem; letter-spacing: .12em;
+    text-transform: uppercase; white-space: nowrap; border-right: 1px solid rgba(255,255,255,.45);
+    padding-right: 14px; }
+  .ticker .items { font-size: .9rem; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .ticker a { color: #fff; text-decoration: none; font-weight: 600; }
+  .ticker a:hover { text-decoration: underline; }
+  .kicker { font-size: .72rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .12em; color: var(--red); margin-bottom: 5px; }
+  .meta { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+  .meta .src { color: var(--ink); font-weight: 600; }
+  a.story-link { text-decoration: none; display: block; }
+  a.story-link:hover .headline { color: var(--red); text-decoration: underline; }
+  .headline { font-weight: 700; line-height: 1.22; color: #111; }
+  .visual { position: relative; overflow: hidden; background: var(--navy-1);
+    border-radius: 4px; }
+  .visual img { position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; display: block; }
+  .visual .ph { position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--navy-2) 0%, var(--navy-1) 70%);
+    display: flex; align-items: center; justify-content: center; }
+  .visual .ph .cat { position: absolute; font-size: 3.4rem; font-weight: 800;
+    letter-spacing: .04em; text-transform: uppercase; color: rgba(255,255,255,.07);
+    white-space: nowrap; }
+  .visual .ph .mono { position: relative; font-size: 2rem; font-weight: 800;
+    letter-spacing: .06em; color: rgba(255,255,255,.85);
+    border: 2px solid rgba(255,255,255,.5); padding: 4px 12px; border-radius: 3px; }
+  .visual .ph .mono em { color: #ff5a5a; font-style: normal; }
+  .ratio { aspect-ratio: 16 / 9; }
+  .ratio-sm { aspect-ratio: 3 / 2; }
+  .hero-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 22px;
+    padding: 22px 0 6px; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero-card .headline { font-size: 2rem; margin-top: 10px; }
+  .hero-card p { font-size: 1.02rem; line-height: 1.55; color: #333; margin: 8px 0 0; }
+  .hero-side { display: grid; gap: 18px; align-content: start; }
+  .hero-side .headline { font-size: 1.12rem; margin-top: 8px; }
+  .hero-side .item { border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+  .hero-side .item:last-child { border-bottom: none; }
+  h2.section-title { font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em;
+    border-bottom: 3px solid #111; padding-bottom: 6px; margin: 34px 0 16px;
+    scroll-margin-top: 70px; }
+  h2.section-title .accent { color: var(--red); }
+  .latest-grid { display: grid; grid-template-columns: 1fr 320px; gap: 30px; }
+  @media (max-width: 860px) { .latest-grid { grid-template-columns: 1fr; } }
+  .row-item { display: grid; grid-template-columns: 190px 1fr; gap: 16px;
+    padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .row-item:first-child { padding-top: 2px; }
+  @media (max-width: 560px) { .row-item { grid-template-columns: 120px 1fr; } }
+  .row-item .headline { font-size: 1.12rem; }
+  .row-item p { margin: 5px 0 0; font-size: .92rem; line-height: 1.5; color: #444; }
+  .rail { background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
+    padding: 14px 16px; align-self: start; }
+  .rail h3 { margin: 0 0 8px; font-size: .8rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .12em; color: var(--red); }
+  .rail ol { list-style: none; margin: 0; padding: 0; counter-reset: rail; }
+  .rail li { display: grid; grid-template-columns: 26px 1fr; gap: 10px;
+    padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .rail li:last-child { border-bottom: none; }
+  .rail li::before { counter-increment: rail; content: counter(rail);
+    font-size: 1.25rem; font-weight: 800; color: var(--red); line-height: 1.1; }
+  .rail a { text-decoration: none; font-weight: 600; font-size: .93rem; line-height: 1.3; }
+  .rail a:hover { color: var(--red); text-decoration: underline; }
+  .rail .when { display: block; font-size: .76rem; color: var(--faint); margin-top: 2px;
+    font-weight: 400; }
+  .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  @media (max-width: 900px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .card-grid { grid-template-columns: 1fr; } }
+  .card .headline { font-size: 1.08rem; margin-top: 9px; }
+  .card p { margin: 5px 0 0; font-size: .9rem; line-height: 1.5; color: #444; }
+  .empty { text-align: center; padding: 70px 20px; color: var(--muted); }
+  .empty .big { font-size: 1.4rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  footer { background: #0d0d0d; color: #cfcfcf; margin-top: 54px; }
+  footer .wrap { padding-top: 30px; padding-bottom: 30px; }
+  footer .fname { font-size: 1.5rem; font-weight: 800; color: #fff; }
+  footer .fname span { color: var(--red); }
+  footer .ftag { font-style: italic; color: #9a9a9a; margin-top: 4px; font-size: .9rem; }
+  footer .flinks { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 22px;
+    font-size: .9rem; font-weight: 600; }
+  footer .flinks a { color: #e6e6e6; text-decoration: none; }
+  footer .flinks a:hover { color: #fff; text-decoration: underline; }
+  footer .fcopy { margin-top: 18px; padding-top: 14px; border-top: 1px solid #2b2b2b;
+    font-size: .8rem; color: #8a8a8a; display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="masthead">
-    <div class="name">Unfiltered Weekly</div>
-    <div class="tagline">News, straight — no filter.</div>
-    <div class="dateline"><span id="today"></span><span>Solo-run &amp; independent</span></div>
-  </header>
 
-  <main id="content">
-    <div class="empty"><div class="big">Loading…</div></div>
-  </main>
-
-  <footer>
-    <span>© <span id="year"></span> Unfiltered Weekly</span>
-    <a href="/admin.html">Publisher login</a>
-  </footer>
+<div class="topbar">
+  <div class="wrap">
+    <span id="today"></span>
+    <span class="tag">News, straight — no filter.</span>
+  </div>
 </div>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="name" href="/">Unfiltered <span>Weekly</span></a>
+    <div class="sub">Solo-run &amp; independent</div>
+  </div>
+</header>
+
+<nav class="mainnav">
+  <div class="wrap">
+    <a href="/">Home</a>
+    <a href="#local">Local</a>
+    <a href="#national">National</a>
+    <a href="#world">World</a>
+    <a href="#community">Community</a>
+    <a class="login" href="/admin.html">Publisher login</a>
+  </div>
+</nav>
+
+<div id="ticker"></div>
+
+<div class="wrap">
+  <main id="content">
+    <div class="empty"><div class="big">Loading the latest…</div></div>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fname">Unfiltered <span>Weekly</span></div>
+    <div class="ftag">News, straight — no filter.</div>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="#local">Local</a>
+      <a href="#national">National</a>
+      <a href="#world">World</a>
+      <a href="#community">Community</a>
+      <a href="/admin.html">Publisher login</a>
+    </div>
+    <div class="fcopy">
+      <span>© <span id="year"></span> Unfiltered Weekly. All rights reserved.</span>
+      <span>Solo-run &amp; independent.</span>
+    </div>
+  </div>
+</footer>
 
 <script>
 const $ = (id) => document.getElementById(id);
+const CATEGORIES = ['Local', 'National', 'World', 'Community'];
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) =>
@@ -88,21 +203,90 @@ function fmtTime(iso) {
     ' · ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
 }
 
-function metaLine(s) {
-  const src = s.sourceName ? ` · Source: <span class="src">${escapeHtml(s.sourceName)}</span>` : '';
-  return `<div class="meta">${escapeHtml(s.category)} · ${fmtTime(s.createdAt)}${src}</div>`;
+function timeAgo(iso) {
+  const secs = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+  if (secs < 3600) return Math.max(1, Math.floor(secs / 60)) + ' min ago';
+  if (secs < 86400) return Math.floor(secs / 3600) + ' hr ago';
+  return Math.floor(secs / 86400) + ' day' + (secs >= 172800 ? 's' : '') + ' ago';
 }
 
-function itemHtml(s) {
+function metaLine(s) {
+  const src = s.sourceName ? ` · Source: <span class="src">${escapeHtml(s.sourceName)}</span>` : '';
+  return `<div class="meta">${fmtTime(s.createdAt)}${src}</div>`;
+}
+
+function storyUrl(s) { return '/story.html?id=' + encodeURIComponent(s.id); }
+
+function visualHtml(s, ratioClass) {
+  if (s.imageUrl) {
+    return `<div class="visual ${ratioClass}"><img src="${escapeHtml(s.imageUrl)}" alt="" loading="lazy"></div>`;
+  }
+  return `<div class="visual ${ratioClass}"><div class="ph">
+    <span class="cat">${escapeHtml(s.category)}</span>
+    <span class="mono">U<em>W</em></span>
+  </div></div>`;
+}
+
+function heroHtml(top, secondary) {
+  const side = secondary.map((s) => `
+    <div class="item">
+      <a class="story-link" href="${storyUrl(s)}">
+        ${visualHtml(s, 'ratio-sm')}
+        <div class="kicker" style="margin-top:9px">${escapeHtml(s.category)}</div>
+        <div class="headline">${escapeHtml(s.headline)}</div>
+        ${metaLine(s)}
+      </a>
+    </div>`).join('');
   return `
-  <div class="item">
-    <a class="story-link" href="/story.html?id=${encodeURIComponent(s.id)}">
-      <div class="kicker">${escapeHtml(s.category)}</div>
-      <div class="t">${escapeHtml(s.headline)}</div>
-      <p>${escapeHtml(excerpt(s.body, 180))}</p>
+  <section class="hero-grid">
+    <div class="hero-card">
+      <a class="story-link" href="${storyUrl(top)}">
+        ${visualHtml(top, 'ratio')}
+        <div class="kicker" style="margin-top:12px">Top Story · ${escapeHtml(top.category)}</div>
+        <div class="headline">${escapeHtml(top.headline)}</div>
+        <p>${escapeHtml(excerpt(top.body, 300))}</p>
+        ${metaLine(top)}
+      </a>
+    </div>
+    <div class="hero-side">${side}</div>
+  </section>`;
+}
+
+function rowHtml(s) {
+  return `
+  <div class="row-item">
+    <a class="story-link" href="${storyUrl(s)}">${visualHtml(s, 'ratio')}</a>
+    <div>
+      <a class="story-link" href="${storyUrl(s)}">
+        <div class="kicker">${escapeHtml(s.category)}</div>
+        <div class="headline">${escapeHtml(s.headline)}</div>
+        <p>${escapeHtml(excerpt(s.body, 170))}</p>
+        ${metaLine(s)}
+      </a>
+    </div>
+  </div>`;
+}
+
+function cardHtml(s) {
+  return `
+  <div class="card">
+    <a class="story-link" href="${storyUrl(s)}">
+      ${visualHtml(s, 'ratio')}
+      <div class="kicker" style="margin-top:10px">${escapeHtml(s.category)}</div>
+      <div class="headline">${escapeHtml(s.headline)}</div>
+      <p>${escapeHtml(excerpt(s.body, 130))}</p>
       ${metaLine(s)}
     </a>
   </div>`;
+}
+
+function railHtml(stories) {
+  const items = stories.slice(0, 6).map((s) => `
+    <li><div>
+      <a href="${storyUrl(s)}">${escapeHtml(s.headline)}</a>
+      <span class="when">${escapeHtml(s.category)} · ${timeAgo(s.createdAt)}</span>
+    </div></li>`).join('');
+  return `<aside class="rail"><h3>Most Recent</h3><ol>${items}</ol></aside>`;
 }
 
 async function load() {
@@ -117,6 +301,7 @@ async function load() {
   }
 
   if (!stories.length) {
+    $('ticker').innerHTML = '';
     $('content').innerHTML = `
       <div class="empty">
         <div class="big">No stories published yet</div>
@@ -125,30 +310,33 @@ async function load() {
     return;
   }
 
+  $('ticker').innerHTML = `
+  <div class="ticker"><div class="wrap">
+    <span class="label">The Latest</span>
+    <span class="items">${stories.slice(0, 3).map((s) =>
+      `<a href="${storyUrl(s)}">${escapeHtml(s.headline)}</a>`).join('')}</span>
+  </div></div>`;
+
   const top = stories.find((s) => s.featured) || stories[0];
   const rest = stories.filter((s) => s.id !== top.id);
+  const secondary = rest.slice(0, 2);
+  const afterHero = rest.slice(2);
 
-  let html = `
-  <section class="topstory">
-    <a class="story-link" href="/story.html?id=${encodeURIComponent(top.id)}">
-      <div class="kicker">Top Story · ${escapeHtml(top.category)}</div>
-      <h2>${escapeHtml(top.headline)}</h2>
-      <p>${escapeHtml(excerpt(top.body, 320))}</p>
-      ${metaLine(top)}
-    </a>
-  </section>`;
+  let html = heroHtml(top, secondary);
 
-  if (rest.length) {
-    html += `<h3 class="section">Latest</h3>` + rest.slice(0, 6).map(itemHtml).join('');
+  html += `<h2 class="section-title">The <span class="accent">Latest</span></h2>
+  <div class="latest-grid">
+    <div>${afterHero.length
+      ? afterHero.map(rowHtml).join('')
+      : '<div class="empty" style="padding:28px 10px"><div>More stories are on the way.</div></div>'}</div>
+    ${railHtml(stories)}
+  </div>`;
 
-    const byCategory = {};
-    for (const s of rest) (byCategory[s.category] = byCategory[s.category] || []).push(s);
-    for (const cat of ['Local', 'National', 'World', 'Community']) {
-      const items = byCategory[cat];
-      if (!items || !items.length) continue;
-      html += `<h3 class="section">${escapeHtml(cat)}</h3><div class="grid">` +
-        items.map(itemHtml).join('') + `</div>`;
-    }
+  for (const cat of CATEGORIES) {
+    const items = stories.filter((s) => s.category === cat);
+    if (!items.length) continue;
+    html += `<h2 class="section-title" id="${cat.toLowerCase()}">${escapeHtml(cat)}</h2>
+    <div class="card-grid">${items.map(cardHtml).join('')}</div>`;
   }
 
   $('content').innerHTML = html;
