@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Story — Unfiltered Weekly</title>
+<style>
+  :root {
+    --ink: #14161a; --paper: #fdfcf9; --muted: #6b7280; --rule: #d8d5cc;
+    --accent: #8a1f1f; --border: #e3e1d9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#eceae4; --paper:#121316; --muted:#9aa1ad; --rule:#33363d;
+      --accent:#e0685c; --border:#2c2f36; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--paper); color: var(--ink);
+    font-family: Georgia, 'Times New Roman', Times, serif; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 56px; }
+  a.back { font-family: system-ui, sans-serif; font-size: .85rem; color: var(--muted);
+    text-decoration: none; }
+  a.back:hover { text-decoration: underline; }
+  .kicker { font-family: system-ui, sans-serif; font-size: .72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin-top: 22px; }
+  h1 { font-size: 2.1rem; line-height: 1.18; margin: 8px 0 10px; }
+  .meta { font-family: system-ui, sans-serif; font-size: .85rem; color: var(--muted);
+    border-bottom: 1px solid var(--rule); padding-bottom: 14px; margin-bottom: 18px; }
+  .body { font-size: 1.08rem; line-height: 1.7; white-space: pre-wrap; }
+  .source { margin-top: 30px; border-top: 1px solid var(--rule); padding-top: 14px;
+    font-family: system-ui, sans-serif; font-size: .92rem; }
+  .source a { color: var(--accent); }
+  .empty { text-align: center; padding: 56px 20px; color: var(--muted); }
+  .empty .big { font-size: 1.3rem; color: var(--ink); margin-bottom: 6px; }
+  @media (max-width: 640px) { h1 { font-size: 1.6rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← Back to the front page</a>
+  <main id="content">
+    <div class="empty"><div class="big">Loading…</div></div>
+  </main>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+async function load() {
+  const id = new URLSearchParams(location.search).get('id');
+  if (!id) {
+    $('content').innerHTML = `<div class="empty"><div class="big">Story not found</div><div>No story was specified.</div></div>`;
+    return;
+  }
+  let story;
+  try {
+    const res = await fetch('/api/stories/' + encodeURIComponent(id));
+    if (res.status === 404) {
+      $('content').innerHTML = `<div class="empty"><div class="big">Story not found</div><div>It may have been removed.</div></div>`;
+      return;
+    }
+    if (!res.ok) throw new Error('Request failed: ' + res.status);
+    story = await res.json();
+  } catch (err) {
+    $('content').innerHTML = `<div class="empty"><div class="big">Could not load this story.</div><div>${escapeHtml(err.message)}</div></div>`;
+    return;
+  }
+
+  document.title = story.headline + ' — Unfiltered Weekly';
+  const date = new Date(story.createdAt).toLocaleDateString(undefined,
+    { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  const time = new Date(story.createdAt).toLocaleTimeString(undefined,
+    { hour: 'numeric', minute: '2-digit' });
+
+  let sourceHtml = '';
+  if (story.sourceName || story.sourceUrl) {
+    const link = story.sourceUrl
+      ? ` — <a href="${escapeHtml(story.sourceUrl)}" target="_blank" rel="noopener noreferrer">Read the original</a>`
+      : '';
+    sourceHtml = `<div class="source">Source: ${escapeHtml(story.sourceName || story.sourceUrl)}${link}</div>`;
+  }
+
+  $('content').innerHTML = `
+    <div class="kicker">${escapeHtml(story.category)}</div>
+    <h1>${escapeHtml(story.headline)}</h1>
+    <div class="meta">${date} · ${time}</div>
+    <div class="body">${escapeHtml(story.body)}</div>
+    ${sourceHtml}`;
+}
+
+load();
+</script>
+</body>
+</html>
