@@ -1,2 +1,4 @@
 node_modules/
 stories.json
+messages.json
+*.corrupt-*.json
